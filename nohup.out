@@ -1,0 +1,88 @@
+Loading cached prompt embeddings from examples/wanvideo/model_training/pos_emb.pt and examples/wanvideo/model_training/neg_emb.pt
+Loading cached prompt embeddings from examples/wanvideo/model_training/pos_emb.pt and examples/wanvideo/model_training/neg_emb.pt
+Cached embeddings found. Skipping Text Encoder loading.
+To avoid repeatedly downloading model files, (Wan-AI/Wan2.2-TI2V-5B, Wan2.2_VAE.pth) is redirected to ('DiffSynth-Studio/Wan-Series-Converted-Safetensors', 'Wan2.2_VAE.safetensors'). You can use `redirect_common_files=False` to disable file redirection.
+Downloading Model from https://www.modelscope.cn to directory: /home/user/Documents/DiffSynth-Studio/models/Wan-AI/Wan2.2-TI2V-5B
+2025-12-22 20:00:59,485 - modelscope - INFO - Target directory already exists, skipping creation.
+Loading models from: [
+    "./models/Wan-AI/Wan2.2-TI2V-5B/diffusion_pytorch_model-00003-of-00003.safetensors",
+    "./models/Wan-AI/Wan2.2-TI2V-5B/diffusion_pytorch_model-00002-of-00003.safetensors",
+    "./models/Wan-AI/Wan2.2-TI2V-5B/diffusion_pytorch_model-00001-of-00003.safetensors"
+]
+W1222 20:01:14.312000 3497901 site-packages/torch/distributed/elastic/agent/server/api.py:725] Received 2 death signal, shutting down workers
+W1222 20:01:14.316000 3497901 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 3498056 closing signal SIGINT
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/user/Documents/DiffSynth-Studio/examples/wanvideo/model_training/train.py", line 614, in <module>
+[rank0]:     model = WanTrainingModule(
+[rank0]:             ^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/user/Documents/DiffSynth-Studio/examples/wanvideo/model_training/train.py", line 450, in __init__
+[rank0]:     self.pipe = WanVideoPipeline.from_pretrained(torch_dtype=torch.bfloat16, device=device, model_configs=model_configs, tokenizer_config=tokenizer_config)
+[rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/user/Documents/DiffSynth-Studio/diffsynth/pipelines/wan_video.py", line 86, in from_pretrained
+[rank0]:     model_pool = pipe.download_and_load_models(model_configs, vram_limit)
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/user/Documents/DiffSynth-Studio/diffsynth/diffusion/base_pipeline.py", line 287, in download_and_load_models
+[rank0]:     model_pool.auto_load_model(
+[rank0]:   File "/home/user/Documents/DiffSynth-Studio/diffsynth/models/model_loader.py", line 70, in auto_load_model
+[rank0]:     model = self.load_model_file(config, path, vram_config, vram_limit=vram_limit)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/user/Documents/DiffSynth-Studio/diffsynth/models/model_loader.py", line 40, in load_model_file
+[rank0]:     model = load_model(
+[rank0]:             ^^^^^^^^^^^
+[rank0]:   File "/home/user/Documents/DiffSynth-Studio/diffsynth/core/loader/model.py", line 48, in load_model
+[rank0]:     state_dict = {i: state_dict[i] for i in state_dict}
+[rank0]:                      ~~~~~~~~~~^^^
+[rank0]:   File "/home/user/Documents/DiffSynth-Studio/diffsynth/core/vram/disk_map.py", line 62, in __getitem__
+[rank0]:     param = self.files[file_id].get_tensor(name)
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: KeyboardInterrupt
+W1222 20:01:14.744000 3497901 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 3498056 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 717, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 881, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 85, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3497901 got signal: 2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/.pyenv/versions/3.12.12/bin/accelerate", line 7, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/accelerate/commands/accelerate_cli.py", line 50, in main
+    args.func(args)
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/accelerate/commands/launch.py", line 1266, in launch_command
+    deepspeed_launcher(args)
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/accelerate/commands/launch.py", line 952, in deepspeed_launcher
+    distrib_run.run(args)
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/run.py", line 927, in run
+    elastic_launch(
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 156, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 284, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 726, in run
+    self._shutdown(e.sigval)
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 369, in _shutdown
+    self._pcontext.close(death_sig)
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 578, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 920, in _close
+    handler.proc.wait(time_to_wait)
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/subprocess.py", line 2047, in _wait
+    time.sleep(delay)
+  File "/home/user/.pyenv/versions/3.12.12/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 85, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3497901 got signal: 2
